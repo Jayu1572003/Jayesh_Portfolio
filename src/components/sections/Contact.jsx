@@ -3,12 +3,16 @@ import styled from "styled-components";
 import emailjs from "@emailjs/browser";
 import EarthCanvas from "../canvas/Earth";
 
+/* ===== Styled Components ===== */
+
 const Container = styled.div`
   display: flex;
   justify-content: center;
   gap: 12px;
   z-index: 1;
   align-items: center;
+  scroll-margin-top: 100px; /* Fix navbar overlap */
+
   @media (max-width: 960px) {
     padding: 0px;
   }
@@ -24,6 +28,7 @@ const Wrapper = styled.div`
   max-width: 1350px;
   padding: 0px 0px 80px 0px;
   gap: 12px;
+
   @media (max-width: 960px) {
     flex-direction: column;
   }
@@ -35,6 +40,7 @@ const Title = styled.div`
   font-weight: 600;
   margin-top: 20px;
   color: ${({ theme }) => theme.text_primary};
+
   @media (max-width: 768px) {
     margin-top: 12px;
     font-size: 32px;
@@ -46,6 +52,7 @@ const Desc = styled.div`
   text-align: center;
   max-width: 600px;
   color: ${({ theme }) => theme.text_secondary};
+
   @media (max-width: 768px) {
     margin-top: 12px;
     font-size: 16px;
@@ -82,6 +89,7 @@ const ContactInput = styled.input`
   color: ${({ theme }) => theme.text_primary};
   border-radius: 12px;
   padding: 12px 16px;
+
   &:focus {
     border: 1px solid ${({ theme }) => theme.primary};
   }
@@ -96,6 +104,7 @@ const ContactInputMessage = styled.textarea`
   color: ${({ theme }) => theme.text_primary};
   border-radius: 12px;
   padding: 12px 16px;
+
   &:focus {
     border: 1px solid ${({ theme }) => theme.primary};
   }
@@ -103,8 +112,6 @@ const ContactInputMessage = styled.textarea`
 
 const ContactButton = styled.input`
   width: 100%;
-  text-decoration: none;
-  text-align: center;
   background: linear-gradient(
     225deg,
     hsla(271, 100%, 50%, 1) 0%,
@@ -117,18 +124,16 @@ const ContactButton = styled.input`
   color: ${({ theme }) => theme.text_primary};
   font-size: 18px;
   font-weight: 600;
+  cursor: pointer;
 `;
+
+/* ===== Component ===== */
 
 const Contact = () => {
   const form = useRef();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!form.current) {
-      alert("Form not found!");
-      return;
-    }
 
     emailjs
       .sendForm(
@@ -138,7 +143,7 @@ const Contact = () => {
         "1x5nb7UNk3hJ8YVom"
       )
       .then(
-        (result) => {
+        () => {
           alert("Message Sent ✅");
           form.current.reset();
         },
@@ -149,15 +154,19 @@ const Contact = () => {
   };
 
   return (
-    <Container>
+    /* 🔥 THIS ID IS WHAT NAVBAR SCROLLS TO */
+    <Container id="Contact">
       <Wrapper>
         <EarthCanvas />
+
         <Title>Contact</Title>
         <Desc>
           Feel free to reach out to me for any questions or opportunities!
         </Desc>
+
         <ContactForm ref={form} onSubmit={handleSubmit}>
           <ContactTitle>Email Me 🚀</ContactTitle>
+
           <ContactInput
             type="email"
             placeholder="Your Email"
@@ -166,12 +175,14 @@ const Contact = () => {
           />
           <ContactInput placeholder="Your Name" name="from_name" required />
           <ContactInput placeholder="Subject" name="subject" />
+
           <ContactInputMessage
             placeholder="Message"
             name="message"
             rows={4}
             required
           />
+
           <ContactButton type="submit" value="Send" />
         </ContactForm>
       </Wrapper>

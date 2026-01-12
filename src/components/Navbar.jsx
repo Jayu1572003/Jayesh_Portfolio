@@ -3,6 +3,8 @@ import { Link as LinkR } from "react-router-dom";
 import styled, { useTheme } from "styled-components";
 import { Bio } from "../data/constants";
 import { MenuRounded } from "@mui/icons-material";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import { whatsappNumber, whatsappMessage } from "../data/constants";
 
 const Nav = styled.div`
   background-color: ${({ theme }) => theme.bg};
@@ -72,6 +74,7 @@ const ButtonContainer = styled.div`
   display: flex;
   justify-content: end;
   align-items: center;
+  gap: 18px;
   padding: 0 6px;
   @media screen and (max-width: 768px) {
     display: none;
@@ -95,6 +98,55 @@ const GithubButton = styled.a`
     background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.text_primary};
   }
+`;
+
+const WhatsAppButton = styled.a`
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  margin-left: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(37, 211, 102, 0.7);
+  }
+`;
+
+const WhatsAppWrapper = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:hover span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const WhatsAppTooltip = styled.span`
+  position: absolute;
+  bottom: -38px;
+  right: 50%;
+  transform: translateX(50%) translateY(10px);
+  background: #1f2937;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 `;
 
 const MobileIcon = styled.div`
@@ -132,6 +184,10 @@ const MobileMenu = styled.ul`
   z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
 `;
 
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  whatsappMessage
+)}`;
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const theme = useTheme();
@@ -154,6 +210,7 @@ const Navbar = () => {
           <NavLink href="#Experience">Experience</NavLink>
           <NavLink href="#Projects">Projects</NavLink>
           <NavLink href="#Education">Education</NavLink>
+          <NavLink href="#Contact">Contact</NavLink>
         </NavItems>
 
         {isOpen && (
@@ -173,6 +230,9 @@ const Navbar = () => {
             <NavLink onClick={() => setIsOpen(!isOpen)} href="#Education">
               Education
             </NavLink>
+            <NavLink onClick={() => setIsOpen(!isOpen)} href="#Contact">
+              Contact
+            </NavLink>
             <GithubButton
               href={Bio.github}
               target="_Blank"
@@ -187,6 +247,13 @@ const Navbar = () => {
         )}
 
         <ButtonContainer>
+          <WhatsAppWrapper>
+            <WhatsAppButton href={whatsappLink} target="_blank">
+              <WhatsAppIcon />
+            </WhatsAppButton>
+            <WhatsAppTooltip>Chat on WhatsApp</WhatsAppTooltip>
+          </WhatsAppWrapper>
+
           <GithubButton href={Bio.github} target="_Blank">
             Github Profile
           </GithubButton>
