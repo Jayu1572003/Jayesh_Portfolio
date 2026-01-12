@@ -50,9 +50,11 @@ To run this portfolio locally, follow these steps:
 
 1. Clone the repository: `git clone https://github.com/Jayu1572003/Jayesh_Portfolio.git`
 2. Navigate to the project directory: `cd Jayesh_Portfolio`
-3. Install the dependencies: `npm install`
-4. Start the development server: `npm start`
-5. Open your browser and visit: `http://localhost:3000`
+3. Clone the repository: `git clone https://github.com/Jayu1572003/Jayesh_Portfolio.git`
+4. Navigate to the project directory: `cd Jayesh_Portfolio`
+5. Install the dependencies: `npm install`
+6. Start the development server: `npm start`
+7. Open your browser and visit: `http://localhost:3000`
 
 ## Usage
 
